@@ -8,7 +8,23 @@
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest",
-    "prepare": "husky"
+    "prepare": "husky",
+    "android:clean": "rm -rf android/build android/.gradle android/.idea android/.kotlin android/.default android/app/.cxx android/app/build && rm -f android/*.hprof",
+    "ios:clean": "rm -rf /Users/vaibsha/Library/Developer/Xcode/DerivedData ios/build ios/Pods && rm -f ios/Podfile.lock ios/Gemfile.lock ios/.xcode.env.local",
+    "deepclean": "rm -rf node_modules vendor ios/build ios/Pods android/build android/.gradle android/.idea android/.kotlin android/.default android/app/.cxx android/app/build && rm -f yarn.lock package-lock.json Gemfile.lock ios/Podfile.lock ios/Gemfile.lock ios/.xcode.env.local android/*.hprof && yarn",
+    "pods": "npx pod-install",
+    "android:build:debug": "cd android && ./gradlew clean assembleDebug",
+    "android:build:release": "cd android && ./gradlew clean assembleRelease bundleRelease",
+    "ios:installd": "react-native run-ios --device ",
+    "ios:uninstall": "xcrun simctl uninstall booted com.milestone",
+    "android:uninstall": "adb uninstall com.milestone",
+    "android:installd": "react-native run-android --deviceId ",
+    "android:prebuild": "cd android && ./gradlew clean && ./gradlew build",
+    "android:build": "cd android && ./gradlew clean && ./gradlew assembleRelease && ./gradlew bundleRelease",
+    "xcode": "xed ios",
+    "androidstudio": "open -a \"Android Studio\" android",
+    "list:devices": "echo \"---IOS DEVICES---\\n\" && xcrun devicectl list devices && echo \"\\n\\n---ANDROID DEVICES---\\n\" && adb devices -l",
+    "list:virtuals": "echo \"---IOS SIMULATORS---\\n\" && xcrun simctl list devices && echo \"\\n\\n---ANDROID EMULATORS---\\n\" && emulator -list-avds"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -48,6 +64,7 @@
     "@react-native/jest-preset": "0.85.1",
     "@react-native/metro-config": "0.85.1",
     "@react-native/typescript-config": "0.85.1",
+    "@testing-library/react-native": "^13.3.3",
     "@types/jest": "^29.5.13",
     "@types/react": "^19.2.0",
     "@types/react-native-sqlite-storage": "^6.0.5",
@@ -68,6 +85,26 @@
     "typescript": "^5.8.3"
   },
   "engines": {
-    "node": ">= 22.11.0"
+    "node": ">= 20.19.5"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{js,json,md}": [
+      "prettier --write"
+    ]
+  },
+  "resolutions": {
+    "fast-xml-parser": ">=5.5.6",
+    "minimatch": ">=10.2.3",
+    "test-exclude": ">=8.0.0",
+    "svgo": ">=3.3.3",
+    "flatted": ">=3.4.0",
+    "handlebars": ">=4.7.9",
+    "picomatch": ">=2.3.2",
+    "glob": "^9.3.3",
+    "lodash": ">=4.18.1"
   }
 }

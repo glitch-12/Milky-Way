@@ -4074,7 +4074,7 @@ PODS:
     - RNFBApp
     - SocketRocket
     - Yoga
-  - RNGestureHandler (2.31.1):
+  - RNGestureHandler (2.31.2):
     - boost
     - DoubleConversion
     - fast_float
@@ -4793,7 +4793,7 @@ SPEC CHECKSUMS:
   RNFBApp: 569341984b0459d270e2f0fe168541e549038f13
   RNFBAuth: c2fe186f2b4c4d05bc2f927c8daac43aaf6fb776
   RNFBFirestore: 6db1a408216de819d75e255a0a2d7ae675d703d0
-  RNGestureHandler: f0d7f370292ab1ff422eac5a6cbae6feef14bb98
+  RNGestureHandler: a47b2d3c4d7ebec9545e1a3d23f23b280a8badb8
   RNGoogleSignin: 15341729e1f79f1b82740393924cae5e429ad176
   RNReanimated: 0ad888f0a8626a83888a408561c4ae5e50b6e59f
   RNScreens: 7f643ee0fd1407dc5085c7795460bd93da113b8f
